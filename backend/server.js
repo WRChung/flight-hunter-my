@@ -1,0 +1,14 @@
+import express from "express";
+import cors from "cors";
+import cron from "node-cron";
+import dotenv from "dotenv";
+import { scanAllSources } from "./scanner.js";
+dotenv.config();
+const app=express(); app.use(cors()); app.use(express.json());
+let lastRun={status:"not_started",at:null,summary:"No live provider credentials configured."};
+app.get("/api/status",(_,res)=>res.json({ok:true,schedule:process.env.SCAN_CRON||"0 * * * *",lastRun}));
+app.post("/api/scan",async(_,res)=>{try{lastRun={status:"running",at:new Date().toISOString()};const result=await scanAllSources();lastRun={status:"completed",at:new Date().toISOString(),...result};res.json(lastRun)}catch(e){lastRun={status:"error",at:new Date().toISOString(),message:e.message};res.status(500).json(lastRun)}});
+const schedule=process.env.SCAN_CRON||"0 * * * *";
+if(!cron.validate(schedule)) throw new Error("Invalid SCAN_CRON");
+cron.schedule(schedule,async()=>{try{lastRun={status:"running",at:new Date().toISOString()};const result=await scanAllSources();lastRun={status:"completed",at:new Date().toISOString(),...result};console.log("Hourly scan",lastRun)}catch(e){lastRun={status:"error",at:new Date().toISOString(),message:e.message};console.error(e)}});
+app.listen(process.env.PORT||8787,()=>console.log("Flight Hunter MY backend listening"));

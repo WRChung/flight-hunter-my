@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071a2b"><meta name="description" content="Malaysia-wide flight deal radar">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>Flight Hunter MY</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="logo">✈</div><div><b>FLIGHT HUNTER <span>MY</span></b><small>Malaysia-wide flight deal radar</small></div></div><button class="icon-btn" id="installBtn" hidden>Install app</button><div class="live"><i></i> DEMO MODE</div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">YOUR NEXT TRIP COSTS LESS</p><h1>Find the fare.<br><em>Beat the price.</em></h1><p class="sub">One dashboard for fares departing from across Malaysia — including unusually low and possible error fares.</p></div><div class="hero-art">✈<div class="orbit"></div></div></section>
+<section class="stats"><div><small>Airports monitored</small><strong>16</strong></div><div><small>Search interval</small><strong>1 <small>hour*</small></strong></div><div><small>Platforms planned</small><strong>12</strong></div></section>
+<div class="notice"> <b>Prototype:</b> displayed fares are illustrative sample data, not live offers. Connect approved provider APIs and deploy the backend to activate hourly monitoring.</div>
+<section class="section-head"><div><p class="eyebrow">DEAL RADAR</p><h2>Latest opportunities</h2></div><button class="text-btn" id="refreshBtn">↻ Refresh demo</button></section>
+<div class="filters"><button class="chip active" data-filter="all">All deals</button><button class="chip" data-filter="error">Possible error fares</button><button class="chip" data-filter="great">Great deals</button><button class="chip" data-filter="oneway">One-way</button><button class="chip" data-filter="return">Return</button></div>
+<section id="deals" class="deals"></section>
+<section class="section-head"><div><p class="eyebrow">COVERAGE</p><h2>Malaysia departure airports</h2></div></section>
+<div class="airport-grid" id="airports"></div>
+<section class="section-head"><div><p class="eyebrow">SEARCH NETWORK</p><h2>12 fare sources</h2><p class="muted">Availability depends on partner access and API permissions.</p></div></section>
+<div class="platforms" id="platforms"></div>
+<section class="section-head"><div><p class="eyebrow">PERSONALISE</p><h2>Alert preferences</h2></div></section>
+<section class="panel">
+<label>Maximum fare (MYR)<input id="maxFare" type="number" min="1" placeholder="e.g. 500"></label>
+<label>Minimum discount to flag<input id="discount" type="number" min="1" max="99" value="40"><small>% below estimated typical fare</small></label>
+<label>Alert channels</label>
+<div class="checks"><label><input type="checkbox" id="emailOn" checked>Email</label><label><input type="checkbox" id="telegramOn" checked>Telegram</label><label><input type="checkbox" id="pushOn" checked>Browser push</label></div>
+<label>Email address<input id="email" type="email" placeholder="you@example.com"></label>
+<label>Telegram chat ID<input id="chatId" type="text" placeholder="Configure with your bot"></label>
+<button class="primary" id="savePrefs">Save preferences</button><button class="secondary" id="enablePush">Enable browser notifications</button>
+<p class="muted" id="prefStatus">Preferences are stored on this device only in this prototype.</p>
+</section>
+<section class="section-head"><div><p class="eyebrow">HOW IT WORKS</p><h2>From price drop to alert</h2></div></section>
+<div class="steps"><div><b>01</b><strong>Scan</strong><p>Query authorised fare feeds for all Malaysian origins and flexible dates.</p></div><div><b>02</b><strong>Compare</strong><p>Normalise taxes, baggage, currency, itinerary and historical price baselines.</p></div><div><b>03</b><strong>Verify</strong><p>Recheck suspected error fares at the seller before notifying you.</p></div></div>
+<footer>FLIGHT HUNTER MY · Mobile PWA prototype<br><small>*Hourly schedule is a backend target, not active in this browser-only demo.</small></footer>
+</main>
+<nav class="bottom-nav"><a href="#deals">⌕<small>Deals</small></a><a href="#airports">◎<small>Airports</small></a><a href="#platforms">▦<small>Sources</small></a><a href="#savePrefs">⚙<small>Alerts</small></a></nav>
+<script src="app.js"></script>
+</body></html>

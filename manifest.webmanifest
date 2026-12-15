@@ -1,0 +1,10 @@
+{
+  "name": "Flight Hunter MY",
+  "short_name": "Flight Hunter",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071a2b",
+  "theme_color": "#071a2b",
+  "description": "Malaysia-wide flight deal radar",
+  "icons": []
+}
